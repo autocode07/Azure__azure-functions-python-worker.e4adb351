@@ -132,13 +132,6 @@ class ExtensionManager:
         )
 
     @classmethod
-    def get_sync_invocation_wrapper(cls, ctx, func) -> Callable[[List], Any]:
-        """Get a synchronous lambda of extension wrapped function which takes
-        function parameters
-        """
-        return functools.partial(cls._raw_invocation_wrapper, ctx, func)
-
-    @classmethod
     async def get_async_invocation_wrapper(cls, ctx, function, args) -> Any:
         """An asynchronous coroutine for executing function with extensions
         """
@@ -204,18 +197,6 @@ class ExtensionManager:
                     hook_meta.ext_impl(fname, fdir)
                 except Exception as e:
                     logger.error(e, exc_info=True)
-
-    @classmethod
-    def _raw_invocation_wrapper(cls, ctx, function, args) -> Any:
-        """Calls pre_invocation and post_invocation extensions additional
-        to function invocation
-        """
-        cls._invocation_extension(ctx, APP_EXT_PRE_INVOCATION, args)
-        cls._invocation_extension(ctx, FUNC_EXT_PRE_INVOCATION, args)
-        result = function(**args)
-        cls._invocation_extension(ctx, FUNC_EXT_POST_INVOCATION, args, result)
-        cls._invocation_extension(ctx, APP_EXT_POST_INVOCATION, args, result)
-        return result
 
     @classmethod
     def _try_get_sdk_with_extension_enabled(cls) -> Optional[ModuleType]:
