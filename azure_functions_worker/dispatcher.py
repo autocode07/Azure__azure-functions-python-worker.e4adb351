@@ -230,11 +230,6 @@ class Dispatcher(metaclass=DispatcherMeta):
     # noinspection PyBroadException
     @staticmethod
     def _serialize_exception(exc: Exception):
-        try:
-            message = f'{type(exc).__name__}: {exc}'
-        except Exception:
-            message = ('Unhandled exception in function. '
-                       'Could not serialize original exception message.')
 
         try:
             stack_trace = marshall_exception_trace(exc)
